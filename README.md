@@ -1,15 +1,24 @@
-on habit details page.. it show last 40 days record not 42, 
+# Yawmiyah - Your Daily Productivity Companion (WIP)
 
-on habits list page show 'view habit' button inside list for better visibility
+Yawmiyah is a sleek and intuitive productivity app designed to help you manage your daily tasks, set goals, and boost your efficiency. Whether you're a student, professional, or anyone looking to enhance their productivity, Yawmiyah is here to assist you in staying organized and focused.
 
-some habit target is reverse like 'drink less coffee/smoke less' target 0, make sure this is handled correctly in the logic.
+'Yawmiyah (يومية)' means 'daily' in Arabic, reflecting our commitment to helping you make the most of each day.
 
-habit reminder should only show if that habit is todays habit. dont show reminder for habits that are not scheduled for today.
+“Track. Focus. Thrive.”
 
-reminder is specific to each habit. 
+## TODO:
+- [ ] Make app icon
+- [ ] Add dark mode
+- [ ] Improve UI/UX design
 
 
 
+# License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-motto: your entry point of day, its your life's dashboard. 
-some preset templates for user to choose from when they first start the app.
+# Contributing
+Contributions are welcome! Please feel free to submit issues and pull requests to help improve Yawmiyah. For major changes, please open an issue first to discuss what you would like to change.
+
+---
+
+Made with ❤️ by [Mesilicon7](https://github.com/mesilicon7)
