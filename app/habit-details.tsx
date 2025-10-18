@@ -4,9 +4,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 import { Heading } from '@/components/ui/heading';
-import { Button, ButtonText } from '@/components/ui/button';
+import { Button, ButtonText, ButtonIcon } from '@/components/ui/button';
 import { useHabits } from '@/hooks/useHabits';
-import { Trash2, TrendingUp, Calendar, Award } from 'lucide-react-native';
+import { Trash2, TrendingUp, Calendar, Award, Edit } from 'lucide-react-native';
 import {
   AlertDialog,
   AlertDialogBackdrop,
@@ -62,7 +62,16 @@ export default function HabitDetailsScreen() {
     <ScrollView className="flex-1 bg-background-50">
       <Box className="p-6">
         <Box className="bg-background-0 rounded-2xl p-6 mb-4" style={{ borderLeftWidth: 4, borderLeftColor: habit.color }}>
-          <Heading size="xl" className="mb-2">{habit.name}</Heading>
+          <Box className="flex-row justify-between items-start mb-2">
+            <Heading size="xl" className="flex-1">{habit.name}</Heading>
+            <Button
+              size="sm"
+              variant="outline"
+              onPress={() => router.push(`/habit-edit?id=${habit.id}`)}
+            >
+              <ButtonIcon as={Edit} size="sm" />
+            </Button>
+          </Box>
           {habit.description && (
             <Text className="text-typography-500">{habit.description}</Text>
           )}
