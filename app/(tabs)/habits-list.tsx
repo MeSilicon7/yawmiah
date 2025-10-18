@@ -5,7 +5,7 @@ import { Text } from '@/components/ui/text';
 import { Heading } from '@/components/ui/heading';
 import { Button, ButtonText, ButtonIcon } from '@/components/ui/button';
 import { useHabits } from '@/hooks/useHabits';
-import { Plus, Circle, CheckCircle2, Trash2 } from 'lucide-react-native';
+import { Plus, Circle, CheckCircle2 } from 'lucide-react-native';
 import { Input, InputField } from '@/components/ui/input';
 import {
   AlertDialog,
@@ -53,69 +53,68 @@ export default function HabitsScreen() {
     const todayValue = getTodayValue(item.id);
 
     return (
-      <Box
-        className="bg-background-0 rounded-2xl p-4 mb-3 border-2"
-        style={{ borderColor: item.color }}
-      >
-        <Box className="flex-row justify-between items-start mb-3">
-          <Box className="flex-1">
-            <Heading size="md" className="mb-1">
-              {item.name}
-            </Heading>
-            {item.description && (
-              <Text size="sm" className="text-typography-500">
-                {item.description}
-              </Text>
-            )}
-          </Box>
-          <Pressable onPress={() => setDeleteConfirm(item.id)}>
-            <Trash2 size={20} color="#EF4444" />
-          </Pressable>
-        </Box>
-
-        {item.type === 'boolean' ? (
-          <Pressable onPress={() => toggleHabit(item.id, today)}>
-            <Box className="flex-row items-center gap-3">
-              {completed ? (
-                <CheckCircle2 size={32} color={item.color} />
-              ) : (
-                <Circle size={32} color="#D1D5DB" />
+      <Pressable onPress={() => router.push(`/habit-details?id=${item.id}`)}>
+        <Box
+          className="bg-background-0 rounded-2xl p-4 mb-3 border-2"
+          style={{ borderColor: item.color }}
+        >
+          <Box className="flex-row justify-between items-start mb-3">
+            <Box className="flex-1">
+              <Heading size="md" className="mb-1">
+                {item.name}
+              </Heading>
+              {item.description && (
+                <Text size="sm" className="text-typography-500">
+                  {item.description}
+                </Text>
               )}
-              <Text className="text-typography-700">
-                {completed ? 'Completed today' : 'Mark as done'}
-              </Text>
             </Box>
-          </Pressable>
-        ) : (
-          <Box>
-            <Box className="flex-row items-center gap-2 mb-2">
-              <Input className="flex-1">
-                <InputField
-                  placeholder="0"
-                  keyboardType="numeric"
-                  value={measurableInput[item.id] || ''}
-                  onChangeText={(text) =>
-                    setMeasurableInput({ ...measurableInput, [item.id]: text })
-                  }
-                />
-              </Input>
-              <Text className="text-typography-500 min-w-[60px]">{item.unit}</Text>
-              <Button
-                size="sm"
-                onPress={() => handleMeasurableSubmit(item.id)}
-              >
-                <ButtonText>Log</ButtonText>
-              </Button>
-            </Box>
-            {todayValue > 0 && (
-              <Text size="sm" className="text-typography-600">
-                Today: {todayValue} {item.unit}
-                {item.target && ` / ${item.target} ${item.unit}`}
-              </Text>
-            )}
           </Box>
-        )}
-      </Box>
+
+          {item.type === 'boolean' ? (
+            <Pressable onPress={() => toggleHabit(item.id, today)}>
+              <Box className="flex-row items-center gap-3">
+                {completed ? (
+                  <CheckCircle2 size={32} color={item.color} />
+                ) : (
+                  <Circle size={32} color="#D1D5DB" />
+                )}
+                <Text className="text-typography-700">
+                  {completed ? 'Completed today' : 'Mark as done'}
+                </Text>
+              </Box>
+            </Pressable>
+          ) : (
+            <Box>
+              <Box className="flex-row items-center gap-2 mb-2">
+                <Input className="flex-1">
+                  <InputField
+                    placeholder="0"
+                    keyboardType="numeric"
+                    value={measurableInput[item.id] || ''}
+                    onChangeText={(text) =>
+                      setMeasurableInput({ ...measurableInput, [item.id]: text })
+                    }
+                  />
+                </Input>
+                <Text className="text-typography-500 min-w-[60px]">{item.unit}</Text>
+                <Button
+                  size="sm"
+                  onPress={() => handleMeasurableSubmit(item.id)}
+                >
+                  <ButtonText>Log</ButtonText>
+                </Button>
+              </Box>
+              {todayValue > 0 && (
+                <Text size="sm" className="text-typography-600">
+                  Today: {todayValue} {item.unit}
+                  {item.target && ` / ${item.target} ${item.unit}`}
+                </Text>
+              )}
+            </Box>
+          )}
+        </Box>
+      </Pressable>
     );
   };
 
@@ -131,7 +130,7 @@ export default function HabitsScreen() {
     <Box className="flex-1 bg-background-50">
       <Box className="p-4">
         <Box className="flex-row justify-between items-center mb-4">
-          <Heading size="xl">Today's Habits</Heading>
+          <Heading size="xl">My Habit Lists</Heading>
           <Button
             size="sm"
             className="rounded-full"

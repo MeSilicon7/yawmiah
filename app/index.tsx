@@ -24,7 +24,7 @@ export default function Home() {
       <Button
         size="lg"
         className="bg-primary-500 px-8 rounded-full"
-        onPress={() => router.push('/(tabs)/habits')}
+        onPress={() => router.push('/(tabs)/upcoming')}
       >
         <ButtonText>Get Started</ButtonText>
       </Button>

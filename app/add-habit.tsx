@@ -6,12 +6,15 @@ import { Button, ButtonText } from '@/components/ui/button';
 import { Input, InputField } from '@/components/ui/input';
 import { Textarea, TextareaInput } from '@/components/ui/textarea';
 import { Radio, RadioGroup, RadioIndicator, RadioLabel, RadioIcon } from '@/components/ui/radio';
+import { Switch } from '@/components/ui/switch';
+import { ScheduleType, ReminderType, WeeklySchedule } from '@/types/habit';
 import { useHabits } from '@/hooks/useHabits';
 import { useRouter } from 'expo-router';
 import { Circle } from 'lucide-react-native';
 import { ScrollView } from 'react-native';
 
 const COLORS = ['#8B5CF6', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#EC4899'];
+const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
 export default function AddHabitModal() {
   const router = useRouter();
@@ -22,6 +25,20 @@ export default function AddHabitModal() {
   const [target, setTarget] = useState('');
   const [unit, setUnit] = useState('');
   const [color, setColor] = useState(COLORS[0]);
+  const [scheduleType, setScheduleType] = useState<ScheduleType>('daily');
+  const [weeklySchedule, setWeeklySchedule] = useState<WeeklySchedule>({
+    monday: true,
+    tuesday: true,
+    wednesday: true,
+    thursday: true,
+    friday: true,
+    saturday: false,
+    sunday: false,
+  });
+  const [reminderEnabled, setReminderEnabled] = useState(false);
+  const [reminderType, setReminderType] = useState<ReminderType>('time');
+  const [reminderTime, setReminderTime] = useState('09:00');
+  const [reminderFrequency, setReminderFrequency] = useState('2');
 
   const handleSave = async () => {
     if (!name.trim()) return;
@@ -33,6 +50,14 @@ export default function AddHabitModal() {
       target: type === 'measurable' && target ? parseFloat(target) : undefined,
       unit: type === 'measurable' ? unit.trim() : undefined,
       color,
+      scheduleType,
+      weeklySchedule: scheduleType === 'weekly' ? weeklySchedule : undefined,
+      reminder: {
+        enabled: reminderEnabled,
+        type: reminderType,
+        time: reminderType === 'time' ? reminderTime : undefined,
+        frequency: reminderType === 'frequency' ? parseFloat(reminderFrequency) : undefined,
+      },
     });
 
     router.back();
@@ -126,6 +151,85 @@ export default function AddHabitModal() {
                 </Button>
               ))}
             </Box>
+          </Box>
+
+          <Box>
+            <Text className="mb-3 text-typography-700 font-medium">Schedule</Text>
+            <RadioGroup value={scheduleType} onChange={setScheduleType}>
+              <Radio value="daily" className="mb-3">
+                <RadioIndicator>
+                  <RadioIcon as={Circle} />
+                </RadioIndicator>
+                <RadioLabel>Daily</RadioLabel>
+              </Radio>
+              <Radio value="weekly">
+                <RadioIndicator>
+                  <RadioIcon as={Circle} />
+                </RadioIndicator>
+                <RadioLabel>Specific Days</RadioLabel>
+              </Radio>
+            </RadioGroup>
+          </Box>
+
+          {scheduleType === 'weekly' && (
+            <Box className="gap-2">
+              {DAYS.map((day) => (
+                <Box key={day} className="flex-row items-center justify-between py-2">
+                  <Text className="capitalize text-typography-700">{day}</Text>
+                  <Switch
+                    value={weeklySchedule[day as keyof WeeklySchedule]}
+                    onValueChange={(val) =>
+                      setWeeklySchedule({ ...weeklySchedule, [day]: val })
+                    }
+                  />
+                </Box>
+              ))}
+            </Box>
+          )}
+
+          <Box>
+            <Box className="flex-row items-center justify-between mb-3">
+              <Text className="text-typography-700 font-medium">Reminders</Text>
+              <Switch value={reminderEnabled} onValueChange={setReminderEnabled} />
+            </Box>
+
+            {reminderEnabled && (
+              <Box className="gap-3">
+                <RadioGroup value={reminderType} onChange={setReminderType}>
+                  <Radio value="time" className="mb-3">
+                    <RadioIndicator>
+                      <RadioIcon as={Circle} />
+                    </RadioIndicator>
+                    <RadioLabel>Specific Time</RadioLabel>
+                  </Radio>
+                  <Radio value="frequency">
+                    <RadioIndicator>
+                      <RadioIcon as={Circle} />
+                    </RadioIndicator>
+                    <RadioLabel>Every N Hours</RadioLabel>
+                  </Radio>
+                </RadioGroup>
+
+                {reminderType === 'time' ? (
+                  <Input>
+                    <InputField
+                      placeholder="09:00"
+                      value={reminderTime}
+                      onChangeText={setReminderTime}
+                    />
+                  </Input>
+                ) : (
+                  <Input>
+                    <InputField
+                      placeholder="2"
+                      keyboardType="numeric"
+                      value={reminderFrequency}
+                      onChangeText={setReminderFrequency}
+                    />
+                  </Input>
+                )}
+              </Box>
+            )}
           </Box>
 
           <Box className="flex-row gap-3 mt-4">
