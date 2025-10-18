@@ -42,7 +42,7 @@ export default function HabitDetailsScreen() {
   const getCalendarDays = () => {
     const days = [];
     const today = new Date();
-    for (let i = 41; i >= 0; i--) {
+    for (let i = 39; i >= 0; i--) {
       const date = new Date(today);
       date.setDate(date.getDate() - i);
       const dateStr = date.toISOString().split('T')[0];
@@ -100,7 +100,7 @@ export default function HabitDetailsScreen() {
 
         <Box className="bg-background-0 rounded-2xl p-6 mb-4">
           <Heading size="md" className="mb-4 flex-row items-center gap-2">
-            <Calendar size={20} /> Last 42 Days
+            <Calendar size={20} /> Last 40 Days
           </Heading>
           <Box className="flex-row flex-wrap gap-2">
             {calendarDays.map((day, idx) => (
