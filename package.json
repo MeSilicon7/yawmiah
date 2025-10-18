@@ -1,5 +1,6 @@
 {
-  "name": "starter-kit-expo",
+  "name": "yawmiyah",
+  "description": "Track. Focus. Thrive.",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
